@@ -1,5 +1,6 @@
 import os
 import sys
+import shutil
 import glob
 import subprocess
 import tempfile
@@ -10,26 +11,45 @@ import traceback
 from array import array
 from pathlib import Path
 
-GIGAAM_DIR = r"C:\ваш_путь"
+# Optional path to a local GigaAM checkout. Normally GigaAM is installed
+# from requirements.txt, so this variable can be left unset.
+GIGAAM_DIR = os.getenv("GIGAAM_DIR")
+if GIGAAM_DIR:
+    gigaam_path = Path(GIGAAM_DIR).expanduser()
+    if not gigaam_path.is_dir():
+        raise FileNotFoundError(
+            f"GIGAAM_DIR does not point to a directory: {gigaam_path}"
+        )
+    sys.path.insert(0, str(gigaam_path))
 
-if GIGAAM_DIR not in sys.path:
-    sys.path.insert(0, GIGAAM_DIR)
+# FFmpeg can be discovered from PATH or configured with FFMPEG_BIN.
+_ffmpeg_bin_setting = os.getenv("FFMPEG_BIN")
+if _ffmpeg_bin_setting:
+    FFMPEG_BIN = Path(_ffmpeg_bin_setting).expanduser()
+else:
+    _ffmpeg_from_path = shutil.which("ffmpeg")
+    if not _ffmpeg_from_path:
+        raise FileNotFoundError(
+            "FFmpeg was not found. Add it to PATH or set FFMPEG_BIN "
+            "to the directory containing ffmpeg and ffprobe."
+        )
+    FFMPEG_BIN = Path(_ffmpeg_from_path).resolve().parent
 
-FFMPEG_BIN = Path(
-    r"D:\ваш_путь\bin"
-)
-FFMPEG_EXE = FFMPEG_BIN / "ffmpeg.exe"
+FFMPEG_EXE = FFMPEG_BIN / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
 
-if not FFMPEG_EXE.exists():
-    raise FileNotFoundError(f"Не найден FFmpeg: {FFMPEG_EXE}")
+if not FFMPEG_EXE.is_file():
+    raise FileNotFoundError(f"FFmpeg executable not found: {FFMPEG_EXE}")
 
-os.environ["PATH"] = (
-    str(FFMPEG_BIN) + os.pathsep + os.environ.get("PATH", "")
-)
+if os.name == "nt":
+    os.environ["PATH"] = (
+        str(FFMPEG_BIN) + os.pathsep + os.environ.get("PATH", "")
+    )
+    FFMPEG_DLL_HANDLE = os.add_dll_directory(str(FFMPEG_BIN))
+else:
+    FFMPEG_DLL_HANDLE = None
 
-FFMPEG_DLL_HANDLE = os.add_dll_directory(str(FFMPEG_BIN))
-
-os.environ["HF_TOKEN"] = "ваш_токен"
+# HF_TOKEN, when required by a model dependency, must be supplied through
+# the process environment. Never hard-code credentials in source control.
 
 # ============================================================
 # 4. ИМПОРТ GIGAAM И ПРОВЕРКА PYANNOTE
