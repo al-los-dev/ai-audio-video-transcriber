@@ -48,9 +48,9 @@ The current launcher is `transcribe/start_server.bat`. It expects Windows and a 
 For example, in PowerShell, configure FFmpeg before starting the app:
 
 ```powershell
-$env:FFMPEG_BIN = "C:\\tools\\ffmpeg\\bin"
-cd .\\transcribe
-.\\start_server.bat
+$env:FFMPEG_BIN = "C:\tools\ffmpeg\bin"
+cd .\transcribe
+.\start_server.bat
 ```
 
 The dependency files still need a clean-machine verification. `requirements.txt` pins PyTorch to `2.12.0`; `constraints.txt` is an alternate CUDA 12.8 pin for `2.11.0+cu128`. Do not apply the two files together: select the target PyTorch/CUDA build and validate the complete environment on the target machine.
