@@ -35,15 +35,17 @@ The application was created to make audio and video transcription easier for a t
 - FFmpeg / FFprobe
 - yt-dlp
 
-## Current project status
+## Local setup
 
-This repository contains the application source and its initial dependency snapshot. The project has been used in an internal workflow; the public repository is being prepared as a clean portfolio version.
+The current launcher is `transcribe/start_server.bat`. It expects Windows and a virtual environment at `transcribe/venv`.
 
-A clean-machine installation guide is not included yet. Before publishing a reproducible setup, the local FFmpeg configuration, optional Hugging Face token handling, the `yt-dlp` dependency, and the PyTorch/CUDA version pins need to be consolidated and tested together. The machine-specific paths were intentionally replaced with placeholders before the source was pushed.
+1. Install FFmpeg and FFprobe on the host machine.
+2. Make sure the FFmpeg `bin` directory is available on `PATH`, or set `FFMPEG_BIN` to that directory before starting the application.
+3. Install the Python dependencies in the virtual environment. GigaAM is declared as a Git dependency in `requirements.txt`; `GIGAAM_DIR` is only needed when using a separate local checkout.
+4. The URL input mode uses `yt-dlp`, which is included in the requirements.
+5. If a model dependency requires Hugging Face authentication, provide `HF_TOKEN` through the process environment. Credentials are not stored in the source code.
 
-## Running and deployment notes
-
-The current launcher is `transcribe/start_server.bat`. It expects a Windows environment and a virtual environment at `transcribe/venv`. FFmpeg and FFprobe must also be installed and configured for the host machine.
+The dependency files still need a clean-machine verification: `requirements.txt` currently pins PyTorch to `2.12.0`, while `constraints.txt` pins it to `2.11.0+cu128`. Those two files must not be applied together until the versions are reconciled for the target CUDA environment.
 
 The Gradio app currently binds to `0.0.0.0:7860` and has no built-in authentication. This makes it reachable from other devices that can access the host's network interface. **Do not expose this port directly to the public internet.** For shared use, place the app behind an authenticated gateway or restrict access to a trusted network.
 
