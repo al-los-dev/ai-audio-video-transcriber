@@ -37,7 +37,7 @@ The application was created to make audio and video transcription easier for a t
 
 ## Local setup
 
-The current launcher is `transcribe/start_server.bat`. It expects Windows and a virtual environment at `transcribe/venv`. GigaAM itself requires Python 3.10 or newer.
+The current launcher is `transcribe/start_server.bat`. It expects Windows and a virtual environment at `transcribe/venv`. GigaAM itself requires Python 3.10 or newer ([upstream installation guide](https://github.com/salute-developers/GigaAM#setup)).
 
 1. Install FFmpeg and FFprobe on the host machine.
 2. Make sure the FFmpeg `bin` directory is available on `PATH`, or set `FFMPEG_BIN` to that directory before starting the application.
@@ -53,7 +53,7 @@ cd .\transcribe
 .\start_server.bat
 ```
 
-The dependency files still need a clean-machine verification. `requirements.txt` pins PyTorch to `2.12.0`; `constraints.txt` is an alternate CUDA 12.8 pin for `2.11.0+cu128`. Do not apply the two files together: select the target PyTorch/CUDA build and validate the complete environment on the target machine.
+The dependency files still need a clean-machine verification. `requirements.txt` pins PyTorch to `2.12.0`; `constraints.txt` is an alternate CUDA 12.8 pin for `2.11.0+cu128`. Do not apply the two files together: select the target PyTorch/CUDA build and validate the complete environment on the target machine. The current [TorchAudio compatibility guide](https://docs.pytorch.org/audio/stable/installation.html) states that TorchAudio 2.11 supports PyTorch 2.11 and later, so the `torch==2.12.0` / `torchaudio==2.11.0` pair in `requirements.txt` is intentional; the separate CUDA 12.8 constraint is the conflicting alternative.
 
 The Gradio app currently binds to `0.0.0.0:7860` and has no built-in authentication. This makes it reachable from other devices that can access the host's network interface. **Do not expose this port directly to the public internet.** For shared use, place the app behind an authenticated gateway or restrict access to a trusted network.
 
