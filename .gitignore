@@ -52,3 +52,6 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Windows Internet shortcuts
+*.url
