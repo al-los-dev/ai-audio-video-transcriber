@@ -33,6 +33,12 @@ checkpoints/
 *.safetensors
 
 # Uploaded media, recordings, and generated transcripts
+*.aac
+*.ogg
+*.webm
+*.avi
+*.mpeg
+*.zip
 uploads/
 inputs/
 recordings/
@@ -46,6 +52,11 @@ logs/
 *.mkv
 *.mov
 *.flac
+
+# Text outputs created alongside files inside the application folder
+transcribe/*.txt
+!transcribe/requirements.txt
+!transcribe/constraints.txt
 
 # Editors and OS files
 .vscode/
