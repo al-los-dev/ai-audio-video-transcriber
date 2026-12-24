@@ -14,22 +14,9 @@ from pathlib import Path
 
 from transcriber_core import collect_audio_files, transcribe_one, FFMPEG_BIN
 
-import sys
-
-GIGAAM_DIR = r"C:\ваш_путь"
-
-if GIGAAM_DIR not in sys.path:
-    sys.path.insert(0, GIGAAM_DIR)
-
-print("GIGAAM_DIR:", GIGAAM_DIR)
-print("Папка существует:", os.path.exists(GIGAAM_DIR))
-print("Содержимое:", os.listdir(GIGAAM_DIR) if os.path.exists(GIGAAM_DIR) else "Папка не найдена")
-print("Python:", sys.executable)
-print("sys.path:", sys.path[:5])
-
 import gigaam
 
-FFPROBE_EXE = FFMPEG_BIN / "ffprobe.exe"
+FFPROBE_EXE = FFMPEG_BIN / ("ffprobe.exe" if os.name == "nt" else "ffprobe")
 STATS_FILE  = Path(__file__).parent / "speed_stats.json"
 
 # ==== Модель ====
