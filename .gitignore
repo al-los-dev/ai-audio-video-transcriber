@@ -1,0 +1,54 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Models and generated artifacts
+models/
+model/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.safetensors
+
+# Uploaded media, recordings, and generated transcripts
+uploads/
+inputs/
+recordings/
+transcripts/
+outputs/
+logs/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mkv
+*.mov
+*.flac
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
